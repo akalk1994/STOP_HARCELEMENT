@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz de prévention | STOP HARCÈLEMENT</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.quiz-conteneur {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+.question {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f3f6fb;
+    border-radius: 10px;
+}
+.reponse {
+    display: block;
+    padding: 12px;
+    margin: 10px 0;
+    background: white;
+    border: 1px solid #d5dfeb;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.reponse:has(input:checked) {
+    border-color: #168ca8;
+    background: #e4f7fa;
+}
+button {
+    background: #147c9b;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+#resultat {
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="entete">
+    <div class="logo">STOP<span>HARCÈLEMENT</span></div>
+    <nav>
+        <a href="../index.html">Accueil</a>
+        <a href="../index.html#comprendre">Comprendre</a>
+        <a href="../index.html#aide">Obtenir de l'aide</a>
+    </nav>
+</header>
+
+<main class="quiz-conteneur">
+    <h1>Testez vos connaissances</h1>
+    <p>Répondez aux cinq questions pour découvrir votre niveau de sensibilisation.</p>
+
+    <form id="quiz">
+
+        <div class="question">
+            <h3>1. Qu'est-ce que le cyberharcèlement ?</h3>
+            <label class="reponse"><input type="radio" name="q1" value="0"> Une discussion entre amis</label>
+            <label class="reponse"><input type="radio" name="q1" value="1"> Des actes malveillants répétés en ligne</label>
+            <label class="reponse"><input type="radio" name="q1" value="0"> Un jeu vidéo</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Que faire si l'on est victime ?</h3>
+            <label class="reponse"><input type="radio" name="q2" value="1"> En parler à une personne de confiance</label>
+            <label class="reponse"><input type="radio" name="q2" value="0"> Garder le silence</label>
+            <label class="reponse"><input type="radio" name="q2" value="0"> Répondre par des insultes</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Faut-il conserver les preuves ?</h3>
+            <label class="reponse"><input type="radio" name="q3" value="1"> Oui, avec des captures d'écran</label>
+            <label class="reponse"><input type="radio" name="q3" value="0"> Non, il faut tout supprimer</label>
+            <label class="reponse"><input type="radio" name="q3" value="0"> Cela ne sert jamais</label>
+        </div>
+
+        <div class="question">
+            <h3>4. Quel numéro aide les victimes de cyberharcèlement ?</h3>
+            <label class="reponse"><input type="radio" name="q4" value="1"> 3018</label>
+            <label class="reponse"><input type="radio" name="q4" value="0"> 118</label>
+            <label class="reponse"><input type="radio" name="q4" value="0"> 119</label>
+        </div>
+
+        <div class="question">
+            <h3>5. Que doit faire un témoin ?</h3>
+            <label class="reponse"><input type="radio" name="q5" value="1"> Soutenir la victime et demander de l'aide</label>
+            <label class="reponse"><input type="radio" name="q5" value="0"> Participer aux moqueries</label>
+            <label class="reponse"><input type="radio" name="q5" value="0"> Diffuser les messages humiliants</label>
+        </div>
+
+        <button type="submit">Calculer mon résultat</button>
+    </form>
+
+    <div id="resultat" aria-live="polite"></div>
+</main>
+
+<footer>
+    <p>STOP HARCÈLEMENT — Prévenir, comprendre, agir.</p>
+</footer>
+
+<script>
+document.getElementById("quiz").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let score = 0;
+    for (let i = 1; i <= 5; i++) {
+        const reponse = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (!reponse) {
+            document.getElementById("resultat").textContent =
+                "Veuillez répondre à toutes les questions.";
+            return;
+        }
+
+        score += Number(reponse.value);
+    }
+
+    let message = "";
+
+    if (score === 5) {
+        message = "Excellent ! Vous maîtrisez les bases de la prévention.";
+    } else if (score >= 3) {
+        message = "Bon résultat ! Continuez à vous informer.";
+    } else {
+        message = "Continuez à apprendre : chaque geste compte.";
+    }
+
+    document.getElementById("resultat").textContent =
+        "Votre score : " + score + "/5. " + message;
+});
+</script>
+
+</body>
+</html>
